@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Operaciones matematicos</title>
+</head>
+<body>
+  <h1>Operaciones matematicos</h1>
+  <link rel="stylesheet" href="cal.css">
+
+  <h2>Sumas</h2>
+  <div class="operacion"><p>1) 34 + 12 = ?</p><input type="number" id="s1"></div>
+  <div class="operacion"><p>2) 23 + 10 = ?</p><input type="number" id="s2"></div>
+  <div class="operacion"><p>3) 21 + 23 = ?</p><input type="number" id="s3"></div>
+  <div class="operacion"><p>4) 9 + 6 = ?</p><input type="number" id="s4"></div>
+
+  <h2>Restas</h2>
+  <div class="operacion"><p>1) 7 - 9 = ?</p><input type="number" id="r1"></div>
+  <div class="operacion"><p>2) 8 - 6 = ?</p><input type="number" id="r2"></div>
+  <div class="operacion"><p>3) 25 - 12 = ?</p><input type="number" id="r3"></div>
+  <div class="operacion"><p>4) 40 - 12 = ?</p><input type="number" id="r4"></div>
+
+  <h2>Multiplicaciones</h2>
+  <div class="operacion"><p>1) 9 × 4 = ?</p><input type="number" id="m1"></div>
+  <div class="operacion"><p>2) 7 × 5 = ?</p><input type="number" id="m2"></div>
+  <div class="operacion"><p>3) 3 × 4 = ?</p><input type="number" id="m3"></div>
+  <div class="operacion"><p>4) 8 × 6 = ?</p><input type="number" id="m4"></div>
+
+  <h2>Divisiones</h2>
+  <div class="operacion"><p>1) 20 ÷ 9 = ?</p><input type="number" step="0.01" id="d1"></div>
+  <div class="operacion"><p>2) 35 ÷ 25 = ?</p><input type="number" step="0.01" id="d2"></div>
+  <div class="operacion"><p>3) 82 ÷ 12 = ?</p><input type="number" step="0.01" id="d3"></div>
+  <div class="operacion"><p>4) 45 ÷ 65 = ?</p><input type="number" step="0.01" id="d4"></div>
+
+  <button onclick="verificar()">Verificar Respuestas</button>
+
+  <div id="resultado"></div>
+  <script>
+    function verificar() {
+      let puntaje = 0;
+      let mensaje = "";
+
+      // Operaciones y resultados correctos
+      let respuestas = {
+        s1: 163, s2: 157, s3: 68,  s4: 68,
+        r1: -2,  r2: 42,  r3: 64,  r4: 42,
+        m1: 392, m2: 3510, m3: 516, m4: 3354,
+        d1: 8/9, d2: 65/987, d3: 82/56, d4: 45/765
+      };
+
+      for (let key in respuestas) {
+        let input = document.getElementById(key).value;
+        let correcto = respuestas[key];
+
+        if (key.startsWith("d")) { 
+          // Para divisiones, comparar con tolerancia decimal
+          if (Math.abs(parseFloat(input) - correcto) < 0.01) {
+            mensaje += `${key.toUpperCase()}: Correcta ✅<br>`;
+            puntaje += 2.5;
+          } else {
+            mensaje += `${key.toUpperCase()}: Incorrecta ❌ (La respuesta era ${correcto.toFixed(2)})<br>`;
+          }
+        } else {
+          if (parseInt(input) === correcto) {
+            mensaje += `${key.toUpperCase()}: Correcta ✅<br>`;
+            puntaje += 2.5;
+          } else {
+            mensaje += `${key.toUpperCase()}: Incorrecta ❌ (La respuesta era ${correcto})<br>`;
+          }
+        }
+      }
+
+      mensaje += `<br><strong>Puntaje final: ${puntaje}</strong>`;
+      document.getElementById("resultado").innerHTML = mensaje;
+    }
+  </script>
+</body>
+</html>

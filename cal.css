@@ -1,0 +1,52 @@
+body {
+      font-family: Arial, sans-serif;
+      background: hsl(190, 21%, 71%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px;
+    }
+    h1 {
+      color: lab(24.94% 5.67 -30.3);
+    }
+    h2 {
+      margin-top: 30px;
+      color: #444;
+    }
+    .operacion {
+      margin: 10px 0;
+      padding: 10px;
+      border: 2px solid hsl(62, 33%, 44%);
+      border-radius: 10px;
+      background: lab(78.35% -37.44 -19.11);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      margin-top: 10px;
+      padding: 5px;
+      width: 100px;
+      text-align: center;
+      border: 1px solid #888;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #resultado {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+      text-align: center;
+    }
